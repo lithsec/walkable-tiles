@@ -24,7 +24,8 @@ on:
         default: false
 
 concurrency:
-  group: bake-tiles
+  # Dry runs never publish, so they need not hold the production publication lock.
+  group: ${{ inputs.dry_run && format('bake-tiles-dry-{0}', github.run_id) || 'bake-tiles' }}
   cancel-in-progress: false # never interrupt an in-flight bake mid-upload
 
 permissions:
