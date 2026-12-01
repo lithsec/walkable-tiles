@@ -31,7 +31,7 @@ for (const p of probes) {
     })()));
     if (owners.length !== 1) throw new Error(`Expected one configured owner, got ${owners.length}`);
     const name = owners[0].name;
-    const i = Math.floor(p.lat * 100), j = Math.floor(p.lng * 100);
+    const i = Math.floor(p.lat / 0.01), j = Math.floor(p.lng / 0.01);
     const entries = index.slices.filter(e => (e.slice === name || new RegExp(`^${name}-[a-z]{1,2}$`).test(e.slice)) && coverHas(e.cover, i, j, e.coverBlock));
     let tile;
     for (const entry of entries) {
@@ -43,7 +43,7 @@ for (const p of probes) {
     }
     if (!tile) throw new Error(`No published terrain tile from ${name}`);
     if (tile.v !== 5 || !tile.ways?.length) throw new Error('Missing v5 road geometry');
-    if (!tile.ways.some(w => w.points.some(pt => Math.floor(pt.lat * 100) === i && Math.floor(pt.lng * 100) === j))) {
+    if (!tile.ways.some(w => w.points.some(pt => Math.floor(pt.lat / 0.01) === i && Math.floor(pt.lng / 0.01) === j))) {
       throw new Error('No road geometry inside the requested cell');
     }
     console.log(`ok ${p.label}: ${name}, ${tile.ways.length} ways`);
