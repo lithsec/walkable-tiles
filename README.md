@@ -173,7 +173,15 @@ so that line plus a new `sha256` in `index.json` is usually the faster answer th
 
 ## How a bake works (per slice)
 
-1. **Download** the slice's `.osm.pbf` from Geofabrik.
+1. **Download** the slice's `.osm.pbf` and ownership `.poly` from Geofabrik.
+   CI acquires these on a separate runner, with three bounded attempts per file.
+   If that job fails, it retries once on a fresh runner: a runner that cannot connect
+   to Geofabrik no longer dooms the slice. The PBF is scanned with `osmium fileinfo
+   --extended`, the polygon is validated, and a URL + SHA-256 manifest binds both
+   files to the source artifact. Baking verifies and consumes this artifact without
+   contacting Geofabrik. Artifacts expire after one day; they are a handoff within
+   the current run, not a fallback to stale map data. If both source jobs fail, the
+   slice stays failed and its published tiles are untouched; other slices continue.
 2. **`osmium tags-filter`** →
    `w/highway=footway,path,pedestrian,steps,track,living_street,residential,service,unclassified`
    + `n/highway=crossing` + `w/footway=crossing`.
@@ -213,10 +221,12 @@ slice's bounding box, ~10 MB for Vermont and ~0.5 GB for California.
 
 ```
 .github/workflows/bake.yml   # the daily matrix workflow (see SPEC.md)
+.github/workflows/bake-slice.yml # source → fresh-runner fallback → bake, per slice
 slices.json                  # Geofabrik extracts × assigned day-of-month
 scripts/gen-slices.mjs       # generate a whole-world slice list from Geofabrik's index
 scripts/bake-all.sh          # one-time local seed: bake every slice → R2 (resumable)
 scripts/bake-slice.sh        # download → filter → tile → pack → publish (timed per phase)
+scripts/download-source.sh   # validated source acquisition / artifact verification
 scripts/archive.mjs          # the .wta format (SPEC.md §11) — encode + decode, shared
 scripts/pack-archives.mjs    # OUT_DIR → one archive per version, verified byte-for-byte
 scripts/tile.mjs             # OSM features → v4 tiles + gzip
@@ -233,6 +243,25 @@ HOSTING.md                   # cost model + Cloudflare abuse hardening
 
 Nothing here needs the public repo or R2 to iterate — everything runs on your
 machine, and you only `git push` when you're happy. Fastest loop first.
+
+Download resilience and the offline source-to-archive path are tested with:
+
+```bash
+node --test scripts/test/*.test.mjs worker/test/*.test.mjs
+actionlint
+shellcheck scripts/download-source.sh
+```
+
+The tests require Node 20+ and `osmium-tool`. They simulate connection failures,
+HTML responses, truncated PBFs, invalid polygons, disk errors, and modified artifacts.
+To reuse a source locally, run `bash scripts/download-source.sh <url> <directory>`
+and set `SOURCE_DIR=<directory>` when invoking `bake-slice.sh` with the same URL.
+Missing or invalid polygons now fail the download instead of widening ownership
+to the full extract extent.
+
+For a hosted end-to-end check, dispatch `bake-tiles` with a small slice such as
+`district-of-columbia` and `dry_run=true`. This exercises source acquisition,
+artifact transfer, real elevation, and verified archive packing without publishing.
 
 **1. Tile logic only (no osmium, sub-second).** Feed synthetic GeoJSON-Seq
 straight into the tiler:

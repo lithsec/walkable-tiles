@@ -1,0 +1,41 @@
+name: Prepare validated source
+description: Download and validate a PBF and its ownership polygon, then hand them to the bake runner.
+inputs:
+  slice:
+    required: true
+    description: Slice name
+  url:
+    required: true
+    description: Geofabrik PBF URL
+  attempt:
+    required: true
+    description: Distinguishes primary and fallback download logs
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - shell: bash
+      run: sudo apt-get update && sudo apt-get install -y osmium-tool
+    - name: Download and validate source
+      shell: bash
+      env:
+        SOURCE_URL: ${{ inputs.url }}
+      run: bash scripts/download-source.sh "$SOURCE_URL" source 2>&1 | tee source-download.log
+    - uses: actions/upload-artifact@v4
+      with:
+        name: source-${{ inputs.slice }}
+        path: source/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 1
+        overwrite: true
+    - name: Save download log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: source-log-${{ inputs.slice }}-${{ inputs.attempt }}-${{ github.run_attempt }}
+        path: source-download.log
+        if-no-files-found: ignore
+        retention-days: 14

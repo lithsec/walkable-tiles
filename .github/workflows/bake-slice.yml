@@ -1,0 +1,95 @@
+name: Bake one slice
+on:
+  workflow_call:
+    inputs:
+      slice:
+        required: true
+        type: string
+      url:
+        required: true
+        type: string
+      clip:
+        default: ''
+        type: string
+      dry_run:
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # This attempt is recoverable. The separate fallback job is deliberately fatal
+    # if it also fails; the bake can only run with a successful source handoff.
+    continue-on-error: true
+    outputs:
+      ready: ${{ steps.source.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: source
+        uses: ./.github/actions/prepare-source
+        with:
+          slice: ${{ inputs.slice }}
+          url: ${{ inputs.url }}
+          attempt: primary
+
+  source-retry:
+    needs: source
+    if: ${{ !cancelled() && needs.source.outputs.ready != 'true' }}
+    # A new job allocates a fresh runner; sleeping/retrying curl on the original
+    # runner did not recover the Nov 29–Dec 1 connection failures.
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-source
+        with:
+          slice: ${{ inputs.slice }}
+          url: ${{ inputs.url }}
+          attempt: fallback
+
+  bake:
+    needs: [source, source-retry]
+    if: ${{ !cancelled() && (needs.source.outputs.ready == 'true' || needs.source-retry.result == 'success') }}
+    runs-on: ubuntu-latest
+    # Keep the existing measured budget for the expensive tile/DEM/pack/publish work.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install osmium
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Free up disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+          df -h /
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-${{ inputs.slice }}
+          path: source/
+      - name: Bake ${{ inputs.slice }}
+        env:
+          R2_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          SOURCE_DIR: source
+          SOURCE_URL: ${{ inputs.url }}
+          SLICE_NAME: ${{ inputs.slice }}
+          SLICE_CLIP: ${{ inputs.clip }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: ./scripts/bake-slice.sh "$SOURCE_URL" "$SLICE_NAME"
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bakelog-${{ inputs.slice }}
+          path: bake-*.log
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true

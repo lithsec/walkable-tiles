@@ -17,6 +17,11 @@ on:
         required: false
         type: boolean
         default: false
+      dry_run:
+        description: 'Download, validate and bake without publishing to R2'
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: bake-tiles
@@ -65,53 +70,19 @@ jobs:
           echo "matrix={\"include\":$(cat today.json)}" >> "$GITHUB_OUTPUT"
           jq -r '.[].name' today.json | sed 's/^/  baking: /'
 
-  # 2) One runner per slice, fully parallel (GitHub caps at ~20 concurrent).
+  # Each slice acquires its source independently, retries on a fresh runner if
+  # needed, then bakes from the artifact. A failed slice cannot cancel the others.
   bake:
     needs: plan
     if: ${{ needs.plan.outputs.count != '0' }}
-    runs-on: ubuntu-latest
-    # Sized by measurement, not hope: new-south-wales (250 MB pbf) took 41 min on a
-    # hosted runner end to end. Texas is the largest single slice we bake (~800 MB pbf,
-    # california ships as norcal/socal leaves precisely so it never gets this big) and
-    # scales that to roughly 2.5-3 h with DEM fetch on a cold cache. 330 leaves margin
-    # under the 360-min hosted-runner ceiling; a slice that outruns THIS needs splitting,
-    # not more timeout.
-    timeout-minutes: 330
     strategy:
-      fail-fast: false # one slice failing must not abort the others
+      fail-fast: false
       max-parallel: 16
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install osmium
-        run: sudo apt-get update && sudo apt-get install -y osmium-tool
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Free up disk
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
-          df -h /
-
-      - name: Bake ${{ matrix.name }}
-        env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          # Optional `clip` on a slices.json row; empty for every slice but the halves of an
-          # extract that straddles the antimeridian (bake-slice.sh SLICE_CLIP, tile.mjs CLIP).
-          SLICE_CLIP: ${{ matrix.clip }}
-        run: ./scripts/bake-slice.sh "${{ matrix.url }}" "${{ matrix.name }}"
-
-      - name: Upload run log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bakelog-${{ matrix.name }}
-          path: bake-*.log
-          if-no-files-found: ignore
-          retention-days: 14
+    uses: ./.github/workflows/bake-slice.yml
+    with:
+      slice: ${{ matrix.name }}
+      url: ${{ matrix.url }}
+      clip: ${{ matrix.clip || '' }}
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit
