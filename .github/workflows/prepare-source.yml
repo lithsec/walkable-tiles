@@ -49,4 +49,3 @@ jobs:
           url: ${{ inputs.url }}
           attempt: fallback
           retention_days: ${{ inputs.retention_days }}
-
