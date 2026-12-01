@@ -1,0 +1,52 @@
+name: Prepare source with runner recovery
+on:
+  workflow_call:
+    inputs:
+      slice:
+        required: true
+        type: string
+      url:
+        required: true
+        type: string
+      retention_days:
+        default: 1
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # This attempt is recoverable. The separate fallback job is deliberately fatal
+    # if it also fails; the bake can only run with a successful source handoff.
+    continue-on-error: true
+    outputs:
+      ready: ${{ steps.source.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: source
+        uses: ./.github/actions/prepare-source
+        with:
+          slice: ${{ inputs.slice }}
+          url: ${{ inputs.url }}
+          attempt: primary
+          retention_days: ${{ inputs.retention_days }}
+
+  source-retry:
+    needs: source
+    if: ${{ !cancelled() && needs.source.outputs.ready != 'true' }}
+    # A new job allocates a fresh runner; sleeping/retrying curl on the original
+    # runner did not recover the Nov 29–Dec 1 connection failures.
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-source
+        with:
+          slice: ${{ inputs.slice }}
+          url: ${{ inputs.url }}
+          attempt: fallback
+          retention_days: ${{ inputs.retention_days }}
+

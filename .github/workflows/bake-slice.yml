@@ -11,6 +11,9 @@ on:
       clip:
         default: ''
         type: string
+      source_artifact:
+        default: ''
+        type: string
       dry_run:
         default: false
         type: boolean
@@ -20,40 +23,15 @@ permissions:
 
 jobs:
   source:
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    # This attempt is recoverable. The separate fallback job is deliberately fatal
-    # if it also fails; the bake can only run with a successful source handoff.
-    continue-on-error: true
-    outputs:
-      ready: ${{ steps.source.outcome == 'success' }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: source
-        uses: ./.github/actions/prepare-source
-        with:
-          slice: ${{ inputs.slice }}
-          url: ${{ inputs.url }}
-          attempt: primary
-
-  source-retry:
-    needs: source
-    if: ${{ !cancelled() && needs.source.outputs.ready != 'true' }}
-    # A new job allocates a fresh runner; sleeping/retrying curl on the original
-    # runner did not recover the Nov 29–Dec 1 connection failures.
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/prepare-source
-        with:
-          slice: ${{ inputs.slice }}
-          url: ${{ inputs.url }}
-          attempt: fallback
+    if: ${{ inputs.source_artifact == '' }}
+    uses: ./.github/workflows/prepare-source.yml
+    with:
+      slice: ${{ inputs.slice }}
+      url: ${{ inputs.url }}
 
   bake:
-    needs: [source, source-retry]
-    if: ${{ !cancelled() && (needs.source.outputs.ready == 'true' || needs.source-retry.result == 'success') }}
+    needs: source
+    if: ${{ !cancelled() && (inputs.source_artifact != '' || needs.source.result == 'success') }}
     runs-on: ubuntu-latest
     # Keep the existing measured budget for the expensive tile/DEM/pack/publish work.
     timeout-minutes: 330
@@ -70,7 +48,7 @@ jobs:
           df -h /
       - uses: actions/download-artifact@v4
         with:
-          name: source-${{ inputs.slice }}
+          name: ${{ inputs.source_artifact || format('source-{0}', inputs.slice) }}
           path: source/
       - name: Bake ${{ inputs.slice }}
         env:

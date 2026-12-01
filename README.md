@@ -377,6 +377,42 @@ slice; a slice with no probe is a slice nobody can prove.
 
 ## Whole-world first upload (local seed)
 
+### December 2026 Americas and Oceania rollout
+
+`rollouts/americas-oceania.json` adds 335 slices from 32 Geofabrik extracts:
+Australia's remaining states/territories and offshore extracts, New Zealand,
+Mexico, the seven mainland Central American countries, and the eleven South
+American countries beyond Brazil. Existing New South Wales (including ACT),
+Brazil and French Guiana slices retain their names, ownership, and schedule.
+The complete schedule now has 756 slices, spread over days 1–28.
+
+Large extracts are partitioned into 5° ownership clips. New Zealand's date-line
+islands stay on their own side of ±180°. Every clip intersecting the provider's
+exterior boundary is included, even offshore clips that may bake to zero tiles.
+The source PBF remains whole so multipolygon relations stay intact.
+
+Use **Roll out Americas and Oceania** (`rollout.yml`) for the initial seed. It
+downloads each source once (about 4.2 GB total at planning time), validates it,
+then runs two sequential bake batches of 168 and 167 slices with eight bake
+runners at a time. Source downloads are limited to four runners concurrently;
+the source artifacts are kept for three days to support the batch handoff and
+job retries. The whole run shares the regular bake's publication lock.
+Failed slices do not cancel other slices or the second batch.
+
+```bash
+gh workflow run rollout.yml                        # publish all new slices
+gh workflow run rollout.yml -F dry_run=true -f slice=belize
+# Retry only selected new slices, using their exact names from the rollout manifest:
+gh workflow run rollout.yml -f slice=belize,costa-rica
+TILES_HOST=https://tiles.walktiles.xyz node scripts/verify-rollout.mjs
+```
+
+The verifier checks actual ranged archive tile contents at 40 cities and island
+locations, including the Chathams, Galapagos, Easter Island, and Ushuaia. Missing
+regions remain failures until published; a configured row alone is not coverage.
+
+### Local seed
+
 Rather than waiting a full month for the day-spread CI to trickle in global coverage,
 seed the entire world once from your machine, then let the schedule keep it fresh.
 CI needs no change: `bake-slice.sh` compares each slice's packed archive against the

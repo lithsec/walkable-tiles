@@ -10,6 +10,9 @@ inputs:
   attempt:
     required: true
     description: Distinguishes primary and fallback download logs
+  retention_days:
+    default: '1'
+    description: Source artifact retention for this run
 runs:
   using: composite
   steps:
@@ -29,7 +32,7 @@ runs:
         path: source/
         if-no-files-found: error
         compression-level: 0
-        retention-days: 1
+        retention-days: ${{ inputs.retention_days }}
         overwrite: true
     - name: Save download log
       if: always()

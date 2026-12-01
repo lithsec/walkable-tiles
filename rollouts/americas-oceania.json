@@ -1,0 +1,746 @@
+{
+  "description": "Australia beyond NSW, New Zealand, Mexico, seven mainland Central American countries, and South America beyond Brazil/French Guiana",
+  "index": "https://download.geofabrik.de/index-v1.json",
+  "plannedAt": "2026-12-01",
+  "regions": [
+    {
+      "id": "argentina",
+      "partition": "5-degree grid",
+      "sourceBytes": 437177133
+    },
+    {
+      "id": "ashmore-cartier",
+      "partition": "whole",
+      "sourceBytes": 22634
+    },
+    {
+      "id": "belize",
+      "partition": "whole",
+      "sourceBytes": 18295861
+    },
+    {
+      "id": "bolivia",
+      "partition": "5-degree grid",
+      "sourceBytes": 175430626
+    },
+    {
+      "id": "chile",
+      "partition": "5-degree grid",
+      "sourceBytes": 353076797
+    },
+    {
+      "id": "christmas-island",
+      "partition": "whole",
+      "sourceBytes": 222788
+    },
+    {
+      "id": "cocos-islands",
+      "partition": "whole",
+      "sourceBytes": 265291
+    },
+    {
+      "id": "colombia",
+      "partition": "5-degree grid",
+      "sourceBytes": 335377799
+    },
+    {
+      "id": "coral-sea-islands",
+      "partition": "whole",
+      "sourceBytes": 182493
+    },
+    {
+      "id": "costa-rica",
+      "partition": "whole",
+      "sourceBytes": 39215193
+    },
+    {
+      "id": "ecuador",
+      "partition": "5-degree grid",
+      "sourceBytes": 126172104
+    },
+    {
+      "id": "el-salvador",
+      "partition": "whole",
+      "sourceBytes": 35255935
+    },
+    {
+      "id": "guatemala",
+      "partition": "whole",
+      "sourceBytes": 131444256
+    },
+    {
+      "id": "guyana",
+      "partition": "whole",
+      "sourceBytes": 15583500
+    },
+    {
+      "id": "heard-mcdonald",
+      "partition": "whole",
+      "sourceBytes": 99013
+    },
+    {
+      "id": "honduras",
+      "partition": "whole",
+      "sourceBytes": 74406094
+    },
+    {
+      "id": "mexico",
+      "partition": "5-degree grid",
+      "sourceBytes": 649949796
+    },
+    {
+      "id": "new-zealand",
+      "partition": "5-degree grid",
+      "sourceBytes": 407001233
+    },
+    {
+      "id": "nicaragua",
+      "partition": "whole",
+      "sourceBytes": 62761852
+    },
+    {
+      "id": "norfolk-island",
+      "partition": "whole",
+      "sourceBytes": 336633
+    },
+    {
+      "id": "northern-territory",
+      "partition": "5-degree grid",
+      "sourceBytes": 17865885
+    },
+    {
+      "id": "panama",
+      "partition": "whole",
+      "sourceBytes": 36844684
+    },
+    {
+      "id": "paraguay",
+      "partition": "5-degree grid",
+      "sourceBytes": 154748134
+    },
+    {
+      "id": "peru",
+      "partition": "5-degree grid",
+      "sourceBytes": 258661091
+    },
+    {
+      "id": "queensland",
+      "partition": "5-degree grid",
+      "sourceBytes": 200444260
+    },
+    {
+      "id": "south-australia",
+      "partition": "5-degree grid",
+      "sourceBytes": 68743360
+    },
+    {
+      "id": "suriname",
+      "partition": "whole",
+      "sourceBytes": 21452178
+    },
+    {
+      "id": "tasmania",
+      "partition": "5-degree grid",
+      "sourceBytes": 54448201
+    },
+    {
+      "id": "uruguay",
+      "partition": "whole",
+      "sourceBytes": 56749893
+    },
+    {
+      "id": "venezuela",
+      "partition": "5-degree grid",
+      "sourceBytes": 128995483
+    },
+    {
+      "id": "victoria",
+      "partition": "5-degree grid",
+      "sourceBytes": 245104941
+    },
+    {
+      "id": "western-australia",
+      "partition": "5-degree grid",
+      "sourceBytes": 116729430
+    }
+  ],
+  "slices": [
+    "argentina-w75-s55",
+    "argentina-w75-s50",
+    "argentina-w75-s45",
+    "argentina-w75-s40",
+    "argentina-w75-s35",
+    "argentina-w75-s30",
+    "argentina-w70-s60",
+    "argentina-w70-s55",
+    "argentina-w70-s50",
+    "argentina-w70-s45",
+    "argentina-w70-s40",
+    "argentina-w70-s35",
+    "argentina-w70-s30",
+    "argentina-w70-s25",
+    "argentina-w65-s60",
+    "argentina-w65-s55",
+    "argentina-w65-s50",
+    "argentina-w65-s45",
+    "argentina-w65-s40",
+    "argentina-w65-s35",
+    "argentina-w65-s30",
+    "argentina-w65-s25",
+    "argentina-w60-s45",
+    "argentina-w60-s40",
+    "argentina-w60-s35",
+    "argentina-w60-s30",
+    "argentina-w60-s25",
+    "argentina-w55-s30",
+    "ashmore-cartier",
+    "belize",
+    "bolivia-w70-s25",
+    "bolivia-w70-s20",
+    "bolivia-w70-s15",
+    "bolivia-w70-s10",
+    "bolivia-w65-s25",
+    "bolivia-w65-s20",
+    "bolivia-w65-s15",
+    "bolivia-w60-s25",
+    "bolivia-w60-s20",
+    "chile-w115-s30",
+    "chile-w110-s35",
+    "chile-w110-s30",
+    "chile-w105-s40",
+    "chile-w105-s35",
+    "chile-w105-s30",
+    "chile-w105-s25",
+    "chile-w100-s45",
+    "chile-w100-s40",
+    "chile-w100-s35",
+    "chile-w100-s30",
+    "chile-w100-s25",
+    "chile-w95-s45",
+    "chile-w95-s40",
+    "chile-w95-s35",
+    "chile-w95-s30",
+    "chile-w95-s25",
+    "chile-w90-s50",
+    "chile-w90-s45",
+    "chile-w90-s40",
+    "chile-w90-s35",
+    "chile-w90-s30",
+    "chile-w90-s25",
+    "chile-w85-s55",
+    "chile-w85-s50",
+    "chile-w85-s45",
+    "chile-w85-s40",
+    "chile-w85-s35",
+    "chile-w85-s30",
+    "chile-w85-s25",
+    "chile-w80-s60",
+    "chile-w80-s55",
+    "chile-w80-s50",
+    "chile-w80-s45",
+    "chile-w80-s40",
+    "chile-w80-s35",
+    "chile-w80-s30",
+    "chile-w80-s25",
+    "chile-w75-s60",
+    "chile-w75-s55",
+    "chile-w75-s50",
+    "chile-w75-s45",
+    "chile-w75-s40",
+    "chile-w75-s35",
+    "chile-w75-s30",
+    "chile-w75-s25",
+    "chile-w75-s20",
+    "chile-w70-s60",
+    "chile-w70-s55",
+    "chile-w70-s35",
+    "chile-w70-s30",
+    "chile-w70-s25",
+    "chile-w70-s20",
+    "christmas-island",
+    "cocos-islands",
+    "colombia-w85-n0",
+    "colombia-w85-n5",
+    "colombia-w85-n10",
+    "colombia-w85-n15",
+    "colombia-w80-s5",
+    "colombia-w80-n0",
+    "colombia-w80-n5",
+    "colombia-w80-n10",
+    "colombia-w80-n15",
+    "colombia-w75-s5",
+    "colombia-w75-n0",
+    "colombia-w75-n5",
+    "colombia-w75-n10",
+    "colombia-w70-s5",
+    "colombia-w70-n0",
+    "colombia-w70-n5",
+    "coral-sea-islands",
+    "costa-rica",
+    "ecuador-w95-s5",
+    "ecuador-w95-n0",
+    "ecuador-w90-s5",
+    "ecuador-w90-n0",
+    "ecuador-w85-s5",
+    "ecuador-w85-n0",
+    "ecuador-w80-s10",
+    "ecuador-w80-s5",
+    "ecuador-w80-n0",
+    "el-salvador",
+    "guatemala",
+    "guyana",
+    "heard-mcdonald",
+    "honduras",
+    "mexico-w135-n25",
+    "mexico-w130-n20",
+    "mexico-w130-n25",
+    "mexico-w125-n15",
+    "mexico-w125-n20",
+    "mexico-w125-n25",
+    "mexico-w125-n30",
+    "mexico-w120-n15",
+    "mexico-w120-n20",
+    "mexico-w120-n25",
+    "mexico-w120-n30",
+    "mexico-w115-n10",
+    "mexico-w115-n15",
+    "mexico-w115-n20",
+    "mexico-w115-n25",
+    "mexico-w115-n30",
+    "mexico-w110-n10",
+    "mexico-w110-n15",
+    "mexico-w110-n20",
+    "mexico-w110-n25",
+    "mexico-w110-n30",
+    "mexico-w105-n5",
+    "mexico-w105-n10",
+    "mexico-w105-n15",
+    "mexico-w105-n20",
+    "mexico-w105-n25",
+    "mexico-w105-n30",
+    "mexico-w100-n5",
+    "mexico-w100-n10",
+    "mexico-w100-n15",
+    "mexico-w100-n20",
+    "mexico-w100-n25",
+    "mexico-w95-n10",
+    "mexico-w95-n15",
+    "mexico-w95-n20",
+    "mexico-w95-n25",
+    "mexico-w90-n15",
+    "mexico-w90-n20",
+    "new-zealand-w180-s50",
+    "new-zealand-w180-s45",
+    "new-zealand-w180-s40",
+    "new-zealand-w180-s35",
+    "new-zealand-w180-s30",
+    "new-zealand-w175-s45",
+    "new-zealand-w175-s40",
+    "new-zealand-w175-s35",
+    "new-zealand-w175-s30",
+    "new-zealand-e160-s60",
+    "new-zealand-e160-s55",
+    "new-zealand-e160-s50",
+    "new-zealand-e160-s45",
+    "new-zealand-e160-s40",
+    "new-zealand-e160-s35",
+    "new-zealand-e165-s60",
+    "new-zealand-e165-s55",
+    "new-zealand-e165-s50",
+    "new-zealand-e165-s45",
+    "new-zealand-e165-s40",
+    "new-zealand-e165-s35",
+    "new-zealand-e170-s60",
+    "new-zealand-e170-s55",
+    "new-zealand-e170-s50",
+    "new-zealand-e170-s45",
+    "new-zealand-e170-s40",
+    "new-zealand-e170-s35",
+    "new-zealand-e175-s60",
+    "new-zealand-e175-s55",
+    "new-zealand-e175-s50",
+    "new-zealand-e175-s45",
+    "new-zealand-e175-s40",
+    "new-zealand-e175-s35",
+    "nicaragua",
+    "norfolk-island",
+    "northern-territory-e125-s30",
+    "northern-territory-e125-s25",
+    "northern-territory-e125-s20",
+    "northern-territory-e125-s15",
+    "northern-territory-e130-s30",
+    "northern-territory-e130-s25",
+    "northern-territory-e130-s20",
+    "northern-territory-e130-s15",
+    "northern-territory-e135-s30",
+    "northern-territory-e135-s25",
+    "northern-territory-e135-s20",
+    "northern-territory-e135-s15",
+    "northern-territory-e135-s10",
+    "northern-territory-e140-s15",
+    "panama",
+    "paraguay-w65-s25",
+    "paraguay-w65-s20",
+    "paraguay-w60-s30",
+    "paraguay-w60-s25",
+    "paraguay-w60-s20",
+    "paraguay-w55-s30",
+    "paraguay-w55-s25",
+    "peru-w90-s10",
+    "peru-w90-s5",
+    "peru-w85-s20",
+    "peru-w85-s15",
+    "peru-w85-s10",
+    "peru-w85-s5",
+    "peru-w80-s25",
+    "peru-w80-s20",
+    "peru-w80-s15",
+    "peru-w80-s10",
+    "peru-w80-s5",
+    "peru-w80-n0",
+    "peru-w75-s25",
+    "peru-w75-s20",
+    "peru-w75-s15",
+    "peru-w75-s10",
+    "peru-w75-s5",
+    "peru-w70-s20",
+    "peru-w70-s15",
+    "peru-w70-s5",
+    "queensland-e135-s30",
+    "queensland-e135-s25",
+    "queensland-e135-s20",
+    "queensland-e135-s15",
+    "queensland-e140-s30",
+    "queensland-e140-s25",
+    "queensland-e140-s20",
+    "queensland-e140-s15",
+    "queensland-e140-s10",
+    "queensland-e145-s30",
+    "queensland-e145-s25",
+    "queensland-e145-s20",
+    "queensland-e145-s15",
+    "queensland-e150-s30",
+    "queensland-e150-s25",
+    "queensland-e150-s20",
+    "south-australia-e125-s40",
+    "south-australia-e125-s35",
+    "south-australia-e125-s30",
+    "south-australia-e130-s40",
+    "south-australia-e130-s35",
+    "south-australia-e130-s30",
+    "south-australia-e135-s40",
+    "south-australia-e135-s35",
+    "south-australia-e135-s30",
+    "south-australia-e140-s40",
+    "south-australia-e140-s35",
+    "south-australia-e140-s30",
+    "suriname",
+    "tasmania-e140-s50",
+    "tasmania-e140-s45",
+    "tasmania-e140-s40",
+    "tasmania-e145-s60",
+    "tasmania-e145-s55",
+    "tasmania-e145-s50",
+    "tasmania-e145-s45",
+    "tasmania-e145-s40",
+    "tasmania-e150-s60",
+    "tasmania-e150-s55",
+    "tasmania-e150-s50",
+    "tasmania-e150-s45",
+    "tasmania-e155-s60",
+    "tasmania-e155-s55",
+    "tasmania-e155-s50",
+    "tasmania-e160-s60",
+    "tasmania-e160-s55",
+    "uruguay",
+    "venezuela-w75-n5",
+    "venezuela-w75-n10",
+    "venezuela-w70-n0",
+    "venezuela-w70-n5",
+    "venezuela-w70-n10",
+    "venezuela-w70-n15",
+    "venezuela-w65-n0",
+    "venezuela-w65-n5",
+    "venezuela-w65-n10",
+    "venezuela-w65-n15",
+    "venezuela-w60-n5",
+    "victoria-e140-s40",
+    "victoria-e140-s35",
+    "victoria-e145-s40",
+    "victoria-e150-s40",
+    "western-australia-e105-s45",
+    "western-australia-e105-s40",
+    "western-australia-e110-s45",
+    "western-australia-e110-s40",
+    "western-australia-e110-s35",
+    "western-australia-e110-s30",
+    "western-australia-e110-s25",
+    "western-australia-e110-s20",
+    "western-australia-e110-s15",
+    "western-australia-e115-s45",
+    "western-australia-e115-s40",
+    "western-australia-e115-s35",
+    "western-australia-e115-s30",
+    "western-australia-e115-s25",
+    "western-australia-e115-s20",
+    "western-australia-e115-s15",
+    "western-australia-e120-s45",
+    "western-australia-e120-s40",
+    "western-australia-e120-s35",
+    "western-australia-e120-s30",
+    "western-australia-e120-s25",
+    "western-australia-e120-s20",
+    "western-australia-e120-s15",
+    "western-australia-e125-s45",
+    "western-australia-e125-s40",
+    "western-australia-e125-s35",
+    "western-australia-e125-s30",
+    "western-australia-e125-s25",
+    "western-australia-e125-s20",
+    "western-australia-e125-s15",
+    "western-australia-e130-s45",
+    "western-australia-e130-s40"
+  ],
+  "probes": [
+    {
+      "region": "victoria",
+      "label": "Melbourne",
+      "lat": -37.8136,
+      "lng": 144.9631
+    },
+    {
+      "region": "queensland",
+      "label": "Brisbane",
+      "lat": -27.4698,
+      "lng": 153.0251
+    },
+    {
+      "region": "western-australia",
+      "label": "Perth",
+      "lat": -31.9523,
+      "lng": 115.8613
+    },
+    {
+      "region": "south-australia",
+      "label": "Adelaide",
+      "lat": -34.9285,
+      "lng": 138.6007
+    },
+    {
+      "region": "northern-territory",
+      "label": "Darwin",
+      "lat": -12.4634,
+      "lng": 130.8456
+    },
+    {
+      "region": "tasmania",
+      "label": "Hobart",
+      "lat": -42.8821,
+      "lng": 147.3272
+    },
+    {
+      "region": "new-zealand",
+      "label": "Auckland",
+      "lat": -36.8485,
+      "lng": 174.7633
+    },
+    {
+      "region": "new-zealand",
+      "label": "Wellington",
+      "lat": -41.2865,
+      "lng": 174.7762
+    },
+    {
+      "region": "new-zealand",
+      "label": "Christchurch",
+      "lat": -43.5321,
+      "lng": 172.6362
+    },
+    {
+      "region": "new-zealand",
+      "label": "Waitangi, Chatham Islands",
+      "lat": -43.95,
+      "lng": -176.56
+    },
+    {
+      "region": "mexico",
+      "label": "Mexico City",
+      "lat": 19.4326,
+      "lng": -99.1332
+    },
+    {
+      "region": "mexico",
+      "label": "Guadalajara",
+      "lat": 20.6767,
+      "lng": -103.3475
+    },
+    {
+      "region": "mexico",
+      "label": "Tijuana",
+      "lat": 32.5149,
+      "lng": -117.0382
+    },
+    {
+      "region": "mexico",
+      "label": "Cancun",
+      "lat": 21.1619,
+      "lng": -86.8515
+    },
+    {
+      "region": "belize",
+      "label": "Belmopan",
+      "lat": 17.251,
+      "lng": -88.759
+    },
+    {
+      "region": "guatemala",
+      "label": "Guatemala City",
+      "lat": 14.6349,
+      "lng": -90.5069
+    },
+    {
+      "region": "el-salvador",
+      "label": "San Salvador",
+      "lat": 13.6929,
+      "lng": -89.2182
+    },
+    {
+      "region": "honduras",
+      "label": "Tegucigalpa",
+      "lat": 14.0723,
+      "lng": -87.1921
+    },
+    {
+      "region": "nicaragua",
+      "label": "Managua",
+      "lat": 12.1364,
+      "lng": -86.2514
+    },
+    {
+      "region": "costa-rica",
+      "label": "San Jose",
+      "lat": 9.9281,
+      "lng": -84.0907
+    },
+    {
+      "region": "panama",
+      "label": "Panama City",
+      "lat": 8.9824,
+      "lng": -79.5199
+    },
+    {
+      "region": "argentina",
+      "label": "Buenos Aires",
+      "lat": -34.6037,
+      "lng": -58.3816
+    },
+    {
+      "region": "argentina",
+      "label": "Ushuaia",
+      "lat": -54.8019,
+      "lng": -68.303
+    },
+    {
+      "region": "bolivia",
+      "label": "La Paz",
+      "lat": -16.4897,
+      "lng": -68.1193
+    },
+    {
+      "region": "chile",
+      "label": "Santiago",
+      "lat": -33.4489,
+      "lng": -70.6693
+    },
+    {
+      "region": "chile",
+      "label": "Punta Arenas",
+      "lat": -53.1638,
+      "lng": -70.9171
+    },
+    {
+      "region": "chile",
+      "label": "Hanga Roa, Easter Island",
+      "lat": -27.1501,
+      "lng": -109.4246
+    },
+    {
+      "region": "colombia",
+      "label": "Bogota",
+      "lat": 4.711,
+      "lng": -74.0721
+    },
+    {
+      "region": "ecuador",
+      "label": "Quito",
+      "lat": -0.1807,
+      "lng": -78.4678
+    },
+    {
+      "region": "ecuador",
+      "label": "Puerto Ayora, Galapagos",
+      "lat": -0.7431,
+      "lng": -90.3155
+    },
+    {
+      "region": "guyana",
+      "label": "Georgetown",
+      "lat": 6.8013,
+      "lng": -58.1551
+    },
+    {
+      "region": "paraguay",
+      "label": "Asuncion",
+      "lat": -25.2637,
+      "lng": -57.5759
+    },
+    {
+      "region": "peru",
+      "label": "Lima",
+      "lat": -12.0464,
+      "lng": -77.0428
+    },
+    {
+      "region": "peru",
+      "label": "Cusco",
+      "lat": -13.5319,
+      "lng": -71.9675
+    },
+    {
+      "region": "suriname",
+      "label": "Paramaribo",
+      "lat": 5.852,
+      "lng": -55.2038
+    },
+    {
+      "region": "uruguay",
+      "label": "Montevideo",
+      "lat": -34.9011,
+      "lng": -56.1645
+    },
+    {
+      "region": "venezuela",
+      "label": "Caracas",
+      "lat": 10.4806,
+      "lng": -66.9036
+    },
+    {
+      "region": "norfolk-island",
+      "label": "Kingston",
+      "lat": -29.056,
+      "lng": 167.958
+    },
+    {
+      "region": "christmas-island",
+      "label": "Flying Fish Cove",
+      "lat": -10.421,
+      "lng": 105.675
+    },
+    {
+      "region": "cocos-islands",
+      "label": "West Island",
+      "lat": -12.188,
+      "lng": 96.829
+    }
+  ]
+}

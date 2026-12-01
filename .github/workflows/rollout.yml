@@ -1,0 +1,86 @@
+name: Roll out Americas and Oceania
+on:
+  workflow_dispatch:
+    inputs:
+      slice:
+        description: 'Optional comma-separated slice names from rollouts/americas-oceania.json; blank seeds all new slices'
+        type: string
+        required: false
+      dry_run:
+        description: 'Validate and bake without publishing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ inputs.dry_run && format('bake-tiles-dry-{0}', github.run_id) || 'bake-tiles' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sources: ${{ steps.plan.outputs.sources }}
+      first: ${{ steps.plan.outputs.first }}
+      first_count: ${{ steps.plan.outputs.first_count }}
+      second: ${{ steps.plan.outputs.second }}
+      second_count: ${{ steps.plan.outputs.second_count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: plan
+        env:
+          INPUT_SLICE: ${{ inputs.slice }}
+        run: node scripts/plan-rollout.mjs rollouts/americas-oceania.json >> "$GITHUB_OUTPUT"
+
+  # Many clips share one country/state extract. Download and validate it ONCE,
+  # including its polygon, then reuse the immutable run artifact in every clip.
+  source:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.sources) }}
+    uses: ./.github/workflows/prepare-source.yml
+    with:
+      slice: ${{ matrix.name }}
+      url: ${{ matrix.url }}
+      retention_days: 3
+
+  bake-first:
+    needs: [plan, source]
+    if: ${{ !cancelled() && needs.plan.outputs.first_count != '0' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.first) }}
+    uses: ./.github/workflows/bake-slice.yml
+    with:
+      slice: ${{ matrix.name }}
+      url: ${{ matrix.url }}
+      clip: ${{ matrix.clip || '' }}
+      source_artifact: ${{ matrix.source_artifact }}
+      dry_run: ${{ inputs.dry_run }}
+    secrets: inherit
+
+  # Keep one rollout run holding the publication lock across both batches. Three
+  # separately queued runs would lose the middle run to GitHub's pending-run limit.
+  bake-second:
+    needs: [plan, source, bake-first]
+    if: ${{ !cancelled() && needs.plan.outputs.second_count != '0' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.second) }}
+    uses: ./.github/workflows/bake-slice.yml
+    with:
+      slice: ${{ matrix.name }}
+      url: ${{ matrix.url }}
+      clip: ${{ matrix.clip || '' }}
+      source_artifact: ${{ matrix.source_artifact }}
+      dry_run: ${{ inputs.dry_run }}
+    secrets: inherit
